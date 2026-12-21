@@ -1,0 +1,97 @@
+[main.py] scenario 'study-planner: two sessions, memory across instances, contradiction', data in C:\projectsYear3\APIandSDKagents\study-planner\data\sdk
+[store.py] reset sdk/
+[runner.py] === session s1: new agent instance
+[agent.py] CLAUDE.md written: 0 memory items
+[tools.py] MCP server 'planner' with 7 tools
+[agent.py] new agent instance, session s1 = SDK session 462573c9-d21e-4160-bf9e-34d23b44d478
+Warning: Ignoring extra certs from `C:\ProgramData\NetFree\CA\netfree-ca.crt`, load failed: No such file or directory
+[agent.py] CLAUDE.md (CLAUDE.md) loaded by the CLI: True; memory files: ['C:\\projectsYear3\\APIandSDKagents\\study-planner\\data\\sdk\\CLAUDE.md']
+[agent.py] CLI + MCP started in 2.97s
+[runner.py] --- s1/t1: תקרא את הסילבוסים של הקורסים calculus ו-physics, ותוסיף כמשי
+[tools.py] read_syllabus ok (246 chars)
+[tools.py] read_syllabus ok (126 chars)
+[store.py] wrote tasks.json
+[tools.py] add_task ok (52 chars)
+[store.py] wrote tasks.json
+[tools.py] add_task ok (56 chars)
+[store.py] wrote tasks.json
+[tools.py] add_task ok (57 chars)
+[store.py] wrote tasks.json
+[tools.py] add_task ok (54 chars)
+[store.py] wrote tasks.json
+[tools.py] add_task ok (73 chars)
+[store.py] wrote tasks.json
+[tools.py] add_task ok (52 chars)
+[store.py] wrote tasks.json
+[tools.py] add_task ok (52 chars)
+[store.py] wrote tasks.json
+[tools.py] add_task ok (53 chars)
+[store.py] wrote tasks.json
+[tools.py] add_task ok (51 chars)
+[agent.py] turn: 3 model calls, {'input': 3255, 'cache_read': 12722, 'cache_write': 5017, 'output': 1827}, $0.0790 (single_result)
+[runner.py] t1 done: 3 calls, tools=['read_syllabus', 'read_syllabus', 'add_task', 'add_task', 'add_task', 'add_task', 'add_task', 'add_task', 'add_task', 'add_task', 'add_task'], $0.0790
+[runner.py] --- s1/t2: חשוב שתזכור את זה גם בפעמים הבאות: אני לומדת רק בבקרים, בין 
+[store.py] wrote memory.json
+[agent.py] CLAUDE.md written: 1 memory items
+[tools.py] save_memory ok (89 chars)
+[store.py] wrote memory.json
+[agent.py] CLAUDE.md written: 2 memory items
+[tools.py] save_memory ok (122 chars)
+[agent.py] turn: 2 model calls, {'input': 6, 'cache_read': 14976, 'cache_write': 987, 'output': 544}, $0.0218 (running_total_verified)
+[runner.py] t2 done: 2 calls, tools=['save_memory', 'save_memory'], $0.0218
+[runner.py] --- s1/t3: תתכנן לי את השבוע: תשבץ מפגשי לימוד למשימות שמועד ההגשה שלהן
+[tools.py] list_tasks ok (160 chars)
+[store.py] wrote schedule.json
+[tools.py] schedule_session ok (40 chars)
+[store.py] wrote schedule.json
+[tools.py] schedule_session ok (40 chars)
+[store.py] wrote schedule.json
+[tools.py] schedule_session ok (40 chars)
+[agent.py] turn: 3 model calls, {'input': 8, 'cache_read': 25752, 'cache_write': 1412, 'output': 1064}, $0.0378 (running_total_verified)
+[runner.py] t3 done: 3 calls, tools=['list_tasks', 'schedule_session', 'schedule_session', 'schedule_session'], $0.0378
+[agent.py] agent instance for s1 closed
+[runner.py] === session s2: new agent instance
+[agent.py] CLAUDE.md written: 2 memory items
+[tools.py] MCP server 'planner' with 7 tools
+[agent.py] new agent instance, session s2 = SDK session 7620ae87-2b40-4742-93ba-2cebed40a527
+Warning: Ignoring extra certs from `C:\ProgramData\NetFree\CA\netfree-ca.crt`, load failed: No such file or directory
+[agent.py] CLAUDE.md (CLAUDE.md) loaded by the CLI: True; memory files: ['C:\\projectsYear3\\APIandSDKagents\\study-planner\\data\\sdk\\CLAUDE.md']
+[agent.py] CLI + MCP started in 1.83s
+[runner.py] --- s2/t4: מה אתה זוכר על שעות הלימוד שלי ועל הקורסים שלי?
+[tools.py] recall_memory ok (69 chars)
+[tools.py] list_tasks ok (454 chars)
+[agent.py] turn: 2 model calls, {'input': 3226, 'cache_read': 7244, 'cache_write': 3514, 'output': 927}, $0.0450 (single_result)
+[runner.py] t4 done: 2 calls, tools=['recall_memory', 'list_tasks'], $0.0450
+[runner.py] --- s2/t5: תשבץ לי שעתיים לעבודה על HW2 בחשבון (calculus) ביום חמישי בש
+[tools.py] schedule_session ok (175 chars)
+[agent.py] turn: 2 model calls, {'input': 6, 'cache_read': 11918, 'cache_write': 769, 'output': 366}, $0.0159 (running_total_verified)
+[runner.py] t5 done: 2 calls, tools=['schedule_session'], $0.0159
+[runner.py] --- s2/t6: כן, מעכשיו אני לומדת גם בערבים, בין 18:00 ל-22:00. תעדכן את 
+[store.py] wrote memory.json
+[agent.py] CLAUDE.md written: 2 memory items
+[tools.py] save_memory ok (188 chars)
+[store.py] wrote schedule.json
+[tools.py] schedule_session ok (40 chars)
+[agent.py] turn: 3 model calls, {'input': 8, 'cache_read': 20191, 'cache_write': 689, 'output': 469}, $0.0190 (running_total_verified)
+[runner.py] t6 done: 3 calls, tools=['save_memory', 'schedule_session'], $0.0190
+[runner.py] --- s2/t7: תסמן ש-HW1 בחשבון הוגש, ותראה לי מה נשאר לי בחשבון.
+[store.py] wrote tasks.json
+[tools.py] complete_task ok (51 chars)
+[tools.py] list_tasks ok (266 chars)
+[agent.py] turn: 3 model calls, {'input': 8, 'cache_read': 22042, 'cache_write': 596, 'output': 474}, $0.0187 (running_total_verified)
+[runner.py] t7 done: 3 calls, tools=['complete_task', 'list_tasks'], $0.0187
+[agent.py] agent instance for s2 closed
+[runner.py] checks: 8/8 passed
+[runner.py] === resume check: continue session s1 from disk
+[agent.py] CLAUDE.md written: 2 memory items
+[tools.py] MCP server 'planner' with 7 tools
+[agent.py] new agent instance, session s1 = SDK session 462573c9-d21e-4160-bf9e-34d23b44d478 (resume)
+Warning: Ignoring extra certs from `C:\ProgramData\NetFree\CA\netfree-ca.crt`, load failed: No such file or directory
+[agent.py] CLAUDE.md (CLAUDE.md) loaded by the CLI: True; memory files: ['C:\\projectsYear3\\APIandSDKagents\\study-planner\\data\\sdk\\CLAUDE.md']
+[agent.py] CLI + MCP started in 2.33s
+[runner.py] --- s1/resume: מה הדבר הראשון שביקשתי ממך בשיחה הזאת? תענה במשפט אחד.
+[agent.py] turn: 1 model calls, {'input': 4, 'cache_read': 7795, 'cache_write': 2416, 'output': 319}, $0.0273 (running_total_verified)
+[runner.py] resume done: 1 calls, tools=[], $0.0273
+[agent.py] agent instance for s1 closed
+[runner.py] wrote sdk.json
+exit=0

@@ -1,0 +1,5 @@
+# Locked versions - same for both API and SDK runs
+anthropic==2.23.0
+httpx2==2.18.1  # HTTP layer of anthropic; tests build httpx2.Request directly
+claude-agent-sdk==0.2.200
+pytest==9.2.0

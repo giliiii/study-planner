@@ -1,0 +1,8 @@
+# Runtime state (recreated clean on every run)
+data/
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+# Secrets - never commit keys
+.env

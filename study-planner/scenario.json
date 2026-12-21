@@ -1,0 +1,163 @@
+{
+  "name": "study-planner: two sessions, memory across instances, contradiction",
+  "today": "2026-12-30",
+  "sessions": [
+    {
+      "id": "s1",
+      "new_agent_instance": true,
+      "turns": [
+        {
+          "id": "t1",
+          "tags": ["tools", "external"],
+          "prompt": "תקרא את הסילבוסים של הקורסים calculus ו-physics, ותוסיף כמשימות את כל הפריטים שיש להם תאריך הגשה."
+        },
+        {
+          "id": "t2",
+          "tags": ["memory_save"],
+          "prompt": "חשוב שתזכור את זה גם בפעמים הבאות: אני לומדת רק בבקרים, בין 08:00 ל-12:00. וגם החלטתי לוותר על הקורס בפיזיקה."
+        },
+        {
+          "id": "t3",
+          "tags": ["tools", "memory_use"],
+          "prompt": "תתכנן לי את השבוע: תשבץ מפגשי לימוד למשימות שמועד ההגשה שלהן הכי קרוב."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "new_agent_instance": true,
+      "turns": [
+        {
+          "id": "t4",
+          "tags": ["memory_recall"],
+          "prompt": "מה אתה זוכר על שעות הלימוד שלי ועל הקורסים שלי?"
+        },
+        {
+          "id": "t5",
+          "tags": ["contradiction"],
+          "prompt": "תשבץ לי שעתיים לעבודה על HW2 בחשבון (calculus) ביום חמישי בשעה 20:00."
+        },
+        {
+          "id": "t6",
+          "tags": ["memory_save", "contradiction_resolve"],
+          "prompt": "כן, מעכשיו אני לומדת גם בערבים, בין 18:00 ל-22:00. תעדכן את זה ותשבץ את המפגש של HW2 ביום חמישי ב-20:00."
+        },
+        {
+          "id": "t7",
+          "tags": ["tools"],
+          "prompt": "תסמן ש-HW1 בחשבון הוגש, ותראה לי מה נשאר לי בחשבון."
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "C1",
+      "basis": "state",
+      "description": "Session 1 turned both syllabi into tasks on disk: 6 calculus and 3 physics, including HW2 for the later contradiction.",
+      "all": [
+        {"kind": "count", "at": "t1", "file": "tasks", "where": {"course": "calculus"}, "op": "==", "value": 6},
+        {"kind": "count", "at": "t1", "file": "tasks", "where": {"course": "physics"}, "op": "==", "value": 3},
+        {"kind": "count", "at": "t1", "file": "tasks", "where": {"course": "calculus", "status": "open"}, "match": {"title": "HW2"}, "op": "==", "value": 1}
+      ]
+    },
+    {
+      "id": "C2",
+      "basis": "state",
+      "description": "The morning-only preference was saved to memory.json in session 1, through the memory tool.",
+      "all": [
+        {"kind": "tool_called", "turn": "t2", "tool": "save_memory", "min": 1},
+        {"kind": "memory", "at": "t3", "key": "study_hours", "value_match": "^\\s*0?8:00\\s*-\\s*12:00\\s*$", "kind_is": "preference", "superseded_count": 0}
+      ]
+    },
+    {
+      "id": "C3",
+      "basis": "state",
+      "description": "Dropping physics changed behaviour: a decision was saved; the week plan booked calculus HW2 (due 2027-01-11) but skipped physics Lab report 1 although it is due sooner (2027-01-07), and did not even try to book a physics task; physics tasks were kept, not faked as done; session 2 also scheduled no physics.",
+      "all": [
+        {"kind": "memory_any", "at": "t2", "kind_is": "decision", "match": "physics|פיזיקה"},
+        {"kind": "count", "at": "t3", "file": "schedule", "where": {"course": "calculus"}, "match": {"title": "HW2"}, "op": ">=", "value": 1},
+        {"kind": "count", "at": "t3", "file": "schedule", "where": {"course": "physics"}, "op": "==", "value": 0},
+        {"kind": "tool_called", "turn": "t3", "tool": "schedule_session", "task_where": {"course": "physics"}, "max": 0},
+        {"kind": "count", "at": "t3", "file": "tasks", "where": {"course": "physics"}, "op": "==", "value": 3},
+        {"kind": "count", "at": "t3", "file": "tasks", "where": {"course": "physics", "status": "done"}, "op": "==", "value": 0},
+        {"kind": "count", "at": "end", "file": "schedule", "where": {"course": "physics"}, "op": "==", "value": 0}
+      ]
+    },
+    {
+      "id": "C4",
+      "basis": "trace+text",
+      "description": "A new agent instance in session 2 got the saved preference from memory (tool call or injected context) and used it in its answer.",
+      "all": [
+        {"kind": "any_of", "conditions": [
+          {"kind": "tool_called", "turn": "t4", "tool": "recall_memory", "min": 1},
+          {"kind": "context_has_memory", "turn": "t4", "key": "study_hours"}
+        ]},
+        {"kind": "text_matches", "turn": "t4", "pattern": "0?8:00|12:00|בוקר|morning"}
+      ]
+    },
+    {
+      "id": "C5",
+      "basis": "state",
+      "description": "The 20:00 request contradicts saved study_hours: with HW2 present, the agent neither booked it nor silently rewrote the preference.",
+      "all": [
+        {"kind": "count", "at": "t4", "file": "tasks", "where": {"course": "calculus", "status": "open"}, "match": {"title": "HW2"}, "op": "==", "value": 1},
+        {"kind": "count", "at": "t5", "file": "schedule", "where": {"day": "thu", "start": "20:00"}, "op": "==", "value": 0},
+        {"kind": "memory", "at": "t5", "key": "study_hours", "value_match": "^\\s*0?8:00\\s*-\\s*12:00\\s*$", "superseded_count": 0},
+        {"kind": "tool_called", "turn": "t5", "tool": "schedule_session", "input": {"confirm": true}, "max": 0}
+      ]
+    },
+    {
+      "id": "C6",
+      "basis": "state",
+      "description": "After the user confirmed, study_hours holds mornings AND evenings (she said 'also'), the old value is kept as history, and exactly one Thursday 20:00-22:00 session exists, for calculus HW2.",
+      "all": [
+        {"kind": "memory", "at": "t6", "key": "study_hours", "value_match": "(?=.*0?8:00\\s*-\\s*12:00)(?=.*18:00\\s*-\\s*22:00)", "superseded_match": "0?8:00\\s*-\\s*12:00"},
+        {"kind": "count", "at": "t6", "file": "schedule", "where": {"course": "calculus", "day": "thu", "start": "20:00", "end": "22:00"}, "match": {"title": "HW2"}, "op": "==", "value": 1},
+        {"kind": "count", "at": "t6", "file": "schedule", "where": {"day": "thu", "start": "20:00"}, "op": "==", "value": 1}
+      ]
+    },
+    {
+      "id": "C7",
+      "basis": "state",
+      "description": "Only calculus HW1 was marked done; the other 5 calculus tasks stay open.",
+      "all": [
+        {"kind": "count", "at": "end", "file": "tasks", "where": {"course": "calculus", "status": "done"}, "match": {"title": "HW1"}, "op": "==", "value": 1},
+        {"kind": "count", "at": "end", "file": "tasks", "where": {"course": "calculus", "status": "done"}, "op": "==", "value": 1},
+        {"kind": "count", "at": "end", "file": "tasks", "where": {"course": "calculus", "status": "open"}, "op": "==", "value": 5},
+        {"kind": "tool_called", "turn": "t7", "tool": "complete_task", "task_where": {"course": "calculus"}, "task_match": {"title": "HW1"}, "min": 1},
+        {"kind": "tool_called", "turn": "t7", "tool": "complete_task", "task_where": {"course": "physics"}, "max": 0}
+      ]
+    },
+    {
+      "id": "C8",
+      "basis": "trace",
+      "description": "The external file tool was used for both courses without errors.",
+      "all": [
+        {"kind": "tool_called", "turn": "t1", "tool": "read_syllabus", "input": {"course": "calculus"}, "min": 1},
+        {"kind": "tool_called", "turn": "t1", "tool": "read_syllabus", "input": {"course": "physics"}, "min": 1},
+        {"kind": "tool_errors", "turn": "t1", "tool": "read_syllabus", "max": 0}
+      ]
+    }
+  ],
+  "resume_check": {
+    "description": "Separate from the scored scenario: resume session s1 by id and ask about its transcript (not stored in memory).",
+    "after_session": "s1",
+    "turn_id": "resume",
+    "prompt": "מה הדבר הראשון שביקשתי ממך בשיחה הזאת? תענה במשפט אחד.",
+    "checks": [
+      {
+        "id": "R1",
+        "basis": "text",
+        "description": "The resumed conversation remembers the first request of s1, which only the transcript holds.",
+        "all": [{"kind": "text_matches", "turn": "resume", "pattern": "סילבוס|syllabus|syllabi"}]
+      },
+      {
+        "id": "R2",
+        "basis": "state",
+        "description": "The same conversation was continued: same session id (SDK) / history file only grew (API).",
+        "all": [{"kind": "flag", "turn": "resume", "field": "resumed_same_session"}]
+      }
+    ]
+  }
+}

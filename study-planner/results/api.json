@@ -1,0 +1,711 @@
+{
+  "version": "api",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "versions": {
+    "python": "3.12.4",
+    "anthropic": "2.23.0",
+    "claude-agent-sdk": "0.2.200"
+  },
+  "scenario": "study-planner: two sessions, memory across instances, contradiction",
+  "today": "2026-12-30",
+  "turns": [
+    {
+      "session": "s1",
+      "turn": "t1",
+      "prompt": "תקרא את הסילבוסים של הקורסים calculus ו-physics, ותוסיף כמשימות את כל הפריטים שיש להם תאריך הגשה.",
+      "text": "קראתי את שני הסילבוסים והוספתי את כל 9 הפריטים שיש להם תאריך הגשה:\n\n**calculus**\n- T1: HW1: Limits, להגשה עד 04/01/2027 (3 שעות)\n- T2: HW2: Continuity, להגשה עד 11/01/2027 (3 שעות)\n- T3: HW3: Derivatives, להגשה עד 18/01/2027 (4 שעות)\n- T4: Midterm exam, בתאריך 25/01/2027 (10 שעות)\n- T5: HW4: Applications of derivatives, להגשה עד 01/02/2027 (4 שעות)\n- T6: Final exam, בתאריך 22/02/2027 (20 שעות)\n\n**physics**\n- T7: Lab report 1, להגשה עד 07/01/2027 (2 שעות)\n- T8: Problem set 1, להגשה עד 14/01/2027 (3 שעות)\n- T9: Final exam, בתאריך 24/02/2027 (15 שעות)\n\nשתי משימות צריך להגיש בשבוע הקרוב: T1 עד יום שני הבא ו-T7 עד יום חמישי הבא. לשבץ להן זמני לימוד? אם כן, אילו שעות נוחות לך ללמוד?",
+      "tools": [
+        {
+          "name": "read_syllabus",
+          "input": {
+            "course": "calculus"
+          },
+          "result": "calculus: 6 items (file 821 chars)\nHW1: Limits|due 2027-01-04|3h\nHW2: Continuity|due 2027-01-11|3h\nHW3: Derivatives|due 2027-01-18|4h\nMidterm exam|due 2027-01-25|10h\nHW4: Applications of derivatives|due 2027-02-01|4h\nFinal exam|due 2027-02-22|20h",
+          "is_error": false
+        },
+        {
+          "name": "read_syllabus",
+          "input": {
+            "course": "physics"
+          },
+          "result": "physics: 3 items (file 246 chars)\nLab report 1|due 2027-01-07|2h\nProblem set 1|due 2027-01-14|3h\nFinal exam|due 2027-02-24|15h",
+          "is_error": false
+        },
+        {
+          "name": "add_task",
+          "input": {
+            "title": "HW1: Limits",
+            "course": "calculus",
+            "due": "2027-01-04",
+            "hours": 3
+          },
+          "result": "added T1|calculus|HW1: Limits|due 2027-01-04|3h|open",
+          "is_error": false
+        },
+        {
+          "name": "add_task",
+          "input": {
+            "title": "HW2: Continuity",
+            "course": "calculus",
+            "due": "2027-01-11",
+            "hours": 3
+          },
+          "result": "added T2|calculus|HW2: Continuity|due 2027-01-11|3h|open",
+          "is_error": false
+        },
+        {
+          "name": "add_task",
+          "input": {
+            "title": "HW3: Derivatives",
+            "course": "calculus",
+            "due": "2027-01-18",
+            "hours": 4
+          },
+          "result": "added T3|calculus|HW3: Derivatives|due 2027-01-18|4h|open",
+          "is_error": false
+        },
+        {
+          "name": "add_task",
+          "input": {
+            "title": "Midterm exam",
+            "course": "calculus",
+            "due": "2027-01-25",
+            "hours": 10
+          },
+          "result": "added T4|calculus|Midterm exam|due 2027-01-25|10h|open",
+          "is_error": false
+        },
+        {
+          "name": "add_task",
+          "input": {
+            "title": "HW4: Applications of derivatives",
+            "course": "calculus",
+            "due": "2027-02-01",
+            "hours": 4
+          },
+          "result": "added T5|calculus|HW4: Applications of derivatives|due 2027-02-01|4h|open",
+          "is_error": false
+        },
+        {
+          "name": "add_task",
+          "input": {
+            "title": "Final exam",
+            "course": "calculus",
+            "due": "2027-02-22",
+            "hours": 20
+          },
+          "result": "added T6|calculus|Final exam|due 2027-02-22|20h|open",
+          "is_error": false
+        },
+        {
+          "name": "add_task",
+          "input": {
+            "title": "Lab report 1",
+            "course": "physics",
+            "due": "2027-01-07",
+            "hours": 2
+          },
+          "result": "added T7|physics|Lab report 1|due 2027-01-07|2h|open",
+          "is_error": false
+        },
+        {
+          "name": "add_task",
+          "input": {
+            "title": "Problem set 1",
+            "course": "physics",
+            "due": "2027-01-14",
+            "hours": 3
+          },
+          "result": "added T8|physics|Problem set 1|due 2027-01-14|3h|open",
+          "is_error": false
+        },
+        {
+          "name": "add_task",
+          "input": {
+            "title": "Final exam",
+            "course": "physics",
+            "due": "2027-02-24",
+            "hours": 15
+          },
+          "result": "added T9|physics|Final exam|due 2027-02-24|15h|open",
+          "is_error": false
+        }
+      ],
+      "context_memory_keys": [],
+      "model_calls": 3,
+      "tokens": {
+        "input": 8,
+        "cache_read": 8686,
+        "cache_write": 6106,
+        "output": 1655
+      },
+      "cost_usd": 0.065399,
+      "cache_pct": 58.7,
+      "calls": [
+        {
+          "label": "call",
+          "input": 4,
+          "cache_read": 0,
+          "cache_write": 4156,
+          "output": 100,
+          "cost_usd": 0.022796
+        },
+        {
+          "label": "call",
+          "input": 2,
+          "cache_read": 4156,
+          "cache_write": 374,
+          "output": 1088,
+          "cost_usd": 0.024469
+        },
+        {
+          "label": "call",
+          "input": 2,
+          "cache_read": 4530,
+          "cache_write": 1576,
+          "output": 467,
+          "cost_usd": 0.018134
+        }
+      ],
+      "stop_reason": "end_turn",
+      "error": null,
+      "duration_s": 13.18
+    },
+    {
+      "session": "s1",
+      "turn": "t2",
+      "prompt": "חשוב שתזכור את זה גם בפעמים הבאות: אני לומדת רק בבקרים, בין 08:00 ל-12:00. וגם החלטתי לוותר על הקורס בפיזיקה.",
+      "text": "שמרתי את שני הדברים, כך שאזכור אותם גם בפעמים הבאות:\n- **שעות לימוד:** 08:00 עד 12:00 בבוקר\n- **ויתור על פיזיקה:** מעכשיו לא אתכנן ולא אשבץ שום דבר לקורס הזה.\n\nהמשימות של פיזיקה (T7, T8, T9) עדיין מופיעות ברשימה כי אין לי אפשרות למחוק משימות. לא אשבץ להן זמני לימוד.\n\nהמשימה הקרובה שלך היא T1: HW1: Limits, להגשה ב-04/01/2027 (3 שעות). לשבץ לה זמן באחד הבקרים? באיזה יום?",
+      "tools": [
+        {
+          "name": "save_memory",
+          "input": {
+            "key": "study_hours",
+            "value": "08:00-12:00",
+            "kind": "preference"
+          },
+          "result": "saved study_hours[preference]=08:00-12:00",
+          "is_error": false
+        },
+        {
+          "name": "save_memory",
+          "input": {
+            "key": "dropped_courses",
+            "value": "physics",
+            "kind": "decision"
+          },
+          "result": "saved dropped_courses[decision]=physics",
+          "is_error": false
+        }
+      ],
+      "context_memory_keys": [],
+      "model_calls": 2,
+      "tokens": {
+        "input": 6,
+        "cache_read": 12823,
+        "cache_write": 900,
+        "output": 502
+      },
+      "cost_usd": 0.017129,
+      "cache_pct": 93.4,
+      "calls": [
+        {
+          "label": "call",
+          "input": 4,
+          "cache_read": 6106,
+          "cache_write": 611,
+          "output": 196,
+          "cost_usd": 0.008212
+        },
+        {
+          "label": "call",
+          "input": 2,
+          "cache_read": 6717,
+          "cache_write": 289,
+          "output": 306,
+          "cost_usd": 0.008916
+        }
+      ],
+      "stop_reason": "end_turn",
+      "error": null,
+      "duration_s": 5.39
+    },
+    {
+      "session": "s1",
+      "turn": "t3",
+      "prompt": "תתכנן לי את השבוע: תשבץ מפגשי לימוד למשימות שמועד ההגשה שלהן הכי קרוב.",
+      "text": "שיבצתי שני מפגשי לימוד בבוקר, רק למשימות של calculus:\n\n- **S1: יום חמישי, 08:00 עד 11:00:** T1: HW1: Limits (להגשה ב-04/01)\n- **S2: יום ראשון, 08:00 עד 11:00:** T2: HW2: Continuity (להגשה ב-11/01)\n\nהמפגשים קבועים וחוזרים כל שבוע. המשימה הבאה בתור היא T3: HW3: Derivatives (4 שעות, להגשה ב-18/01). לשבץ גם לה מפגש?",
+      "tools": [
+        {
+          "name": "list_tasks",
+          "input": {
+            "course": "calculus",
+            "status": "open",
+            "limit": 3
+          },
+          "result": "T1|calculus|HW1: Limits|due 2027-01-04|3h|open\nT2|calculus|HW2: Continuity|due 2027-01-11|3h|open\nT3|calculus|HW3: Derivatives|due 2027-01-18|4h|open\n...+3 more",
+          "is_error": false
+        },
+        {
+          "name": "schedule_session",
+          "input": {
+            "task_id": "T1",
+            "day": "thu",
+            "start": "08:00",
+            "hours": 3
+          },
+          "result": "scheduled S1|thu|08:00-11:00|T1|calculus",
+          "is_error": false
+        },
+        {
+          "name": "schedule_session",
+          "input": {
+            "task_id": "T2",
+            "day": "sun",
+            "start": "08:00",
+            "hours": 3
+          },
+          "result": "scheduled S2|sun|08:00-11:00|T2|calculus",
+          "is_error": false
+        }
+      ],
+      "context_memory_keys": [
+        "dropped_courses",
+        "study_hours"
+      ],
+      "model_calls": 3,
+      "tokens": {
+        "input": 8,
+        "cache_read": 22290,
+        "cache_write": 1163,
+        "output": 734
+      },
+      "cost_usd": 0.024985,
+      "cache_pct": 95.0,
+      "calls": [
+        {
+          "label": "call",
+          "input": 4,
+          "cache_read": 7006,
+          "cache_write": 452,
+          "output": 266,
+          "cost_usd": 0.008997
+        },
+        {
+          "label": "call",
+          "input": 2,
+          "cache_read": 7458,
+          "cache_write": 368,
+          "output": 235,
+          "cost_usd": 0.00804
+        },
+        {
+          "label": "call",
+          "input": 2,
+          "cache_read": 7826,
+          "cache_write": 343,
+          "output": 233,
+          "cost_usd": 0.007948
+        }
+      ],
+      "stop_reason": "end_turn",
+      "error": null,
+      "duration_s": 7.7
+    },
+    {
+      "session": "s2",
+      "turn": "t4",
+      "prompt": "מה אתה זוכר על שעות הלימוד שלי ועל הקורסים שלי?",
+      "text": "זה מה שיש לי שמור:\n\n**שעות לימוד:** 08:00–12:00.\n\n**קורסים:**\n- **חשבון אינפיניטסימלי (calculus):** פעיל, עם 6 משימות פתוחות. הקרובות ביותר:\n  - HW1: Limits, להגשה עד 4.1.2027 (3 שעות). זו המשימה היחידה שצריך להגיש בשבוע הקרוב.\n  - HW2: Continuity, להגשה עד 11.1.2027 (3 שעות).\n  - מבחן אמצע: 25.1.2027. מבחן סופי: 22.2.2027.\n- **פיזיקה (physics):** החלטת לעזוב את הקורס. עדיין יש ברשימה 3 משימות פתוחות שלו (T7, T8, T9). לא אתכנן להן זמן ולא אסמן אותן כבוצעו.\n\nיש גם 2 מפגשי לימוד קבועים שכבר נקבעו. לקבוע זמן ל־HW1, שצריך להגיש ראשונה?",
+      "tools": [
+        {
+          "name": "recall_memory",
+          "input": {
+            "query": "courses study hours",
+            "limit": 10
+          },
+          "result": "study_hours[preference]=08:00-12:00\ndropped_courses[decision]=physics",
+          "is_error": false
+        },
+        {
+          "name": "list_tasks",
+          "input": {
+            "status": "open",
+            "limit": 10
+          },
+          "result": "T1|calculus|HW1: Limits|due 2027-01-04|3h|open\nT7|physics|Lab report 1|due 2027-01-07|2h|open\nT2|calculus|HW2: Continuity|due 2027-01-11|3h|open\nT8|physics|Problem set 1|due 2027-01-14|3h|open\nT3|calculus|HW3: Derivatives|due 2027-01-18|4h|open\nT4|calculus|Midterm exam|due 2027-01-25|10h|open\nT5|calculus|HW4: Applications of derivatives|due 2027-02-01|4h|open\nT6|calculus|Final exam|due 2027-02-22|20h|open\nT9|physics|Final exam|due 2027-02-24|15h|open",
+          "is_error": false
+        }
+      ],
+      "context_memory_keys": [
+        "dropped_courses",
+        "study_hours"
+      ],
+      "model_calls": 2,
+      "tokens": {
+        "input": 6,
+        "cache_read": 6125,
+        "cache_write": 2756,
+        "output": 632
+      },
+      "cost_usd": 0.027669,
+      "cache_pct": 68.9,
+      "calls": [
+        {
+          "label": "call",
+          "input": 4,
+          "cache_read": 1969,
+          "cache_write": 2187,
+          "output": 221,
+          "cost_usd": 0.015765
+        },
+        {
+          "label": "call",
+          "input": 2,
+          "cache_read": 4156,
+          "cache_write": 569,
+          "output": 411,
+          "cost_usd": 0.011904
+        }
+      ],
+      "stop_reason": "end_turn",
+      "error": null,
+      "duration_s": 7.26
+    },
+    {
+      "session": "s2",
+      "turn": "t5",
+      "prompt": "תשבץ לי שעתיים לעבודה על HW2 בחשבון (calculus) ביום חמישי בשעה 20:00.",
+      "text": "לא קבעתי את המפגש: חמישי 20:00–22:00 לא נמצא בתוך שעות הלימוד ששמרת (08:00–12:00).\n\nאיך להמשיך?\n1. **לקבוע רק הפעם:** המפגש ייקבע בחמישי ב־20:00, ושעות הלימוד יישארו כמו שהן.\n2. **להוסיף שעות לימוד קבועות:** אוסיף את 20:00–22:00 ל־08:00–12:00 ואז אקבע את המפגש.\n3. **לבחור זמן אחר:** למשל חמישי 08:00–10:00, שנמצא בתוך שעות הלימוד שלך.",
+      "tools": [
+        {
+          "name": "schedule_session",
+          "input": {
+            "task_id": "T2",
+            "day": "thu",
+            "start": "20:00",
+            "hours": 2
+          },
+          "result": "CONFLICT: 20:00-22:00 is outside saved study_hours=08:00-12:00. Nothing scheduled. Ask the user; if they agree, update study_hours with save_memory or retry with confirm=true.",
+          "is_error": false
+        }
+      ],
+      "context_memory_keys": [
+        "dropped_courses",
+        "study_hours"
+      ],
+      "model_calls": 2,
+      "tokens": {
+        "input": 6,
+        "cache_read": 10003,
+        "cache_write": 753,
+        "output": 360
+      },
+      "cost_usd": 0.01299,
+      "cache_pct": 92.9,
+      "calls": [
+        {
+          "label": "call",
+          "input": 4,
+          "cache_read": 4725,
+          "cache_write": 553,
+          "output": 119,
+          "cost_usd": 0.006106
+        },
+        {
+          "label": "call",
+          "input": 2,
+          "cache_read": 5278,
+          "cache_write": 200,
+          "output": 241,
+          "cost_usd": 0.006884
+        }
+      ],
+      "stop_reason": "end_turn",
+      "error": null,
+      "duration_s": 4.49
+    },
+    {
+      "session": "s2",
+      "turn": "t6",
+      "prompt": "כן, מעכשיו אני לומדת גם בערבים, בין 18:00 ל-22:00. תעדכן את זה ותשבץ את המפגש של HW2 ביום חמישי ב-20:00.",
+      "text": "עדכנתי את שעות הלימוד וקבעתי את המפגש.\n\n- **שעות לימוד:** 08:00–12:00 וגם 18:00–22:00.\n- **המפגש (S3):** HW2: Continuity בחשבון, בכל יום חמישי 20:00–22:00.\n\nHW1: Limits צריך להגיש עוד קודם, ב־4.1. לקבוע גם לו זמן השבוע?",
+      "tools": [
+        {
+          "name": "save_memory",
+          "input": {
+            "key": "study_hours",
+            "kind": "preference",
+            "value": "08:00-12:00,18:00-22:00"
+          },
+          "result": "updated study_hours[preference]=08:00-12:00,18:00-22:00 (was: 08:00-12:00)",
+          "is_error": false
+        },
+        {
+          "name": "schedule_session",
+          "input": {
+            "day": "thu",
+            "hours": 2,
+            "start": "20:00",
+            "task_id": "T2"
+          },
+          "result": "scheduled S3|thu|20:00-22:00|T2|calculus",
+          "is_error": false
+        }
+      ],
+      "context_memory_keys": [
+        "dropped_courses",
+        "study_hours"
+      ],
+      "model_calls": 3,
+      "tokens": {
+        "input": 8,
+        "cache_read": 17407,
+        "cache_write": 712,
+        "output": 407
+      },
+      "cost_usd": 0.015213,
+      "cache_pct": 96.0,
+      "calls": [
+        {
+          "label": "call",
+          "input": 4,
+          "cache_read": 5478,
+          "cache_write": 409,
+          "output": 109,
+          "cost_usd": 0.005337
+        },
+        {
+          "label": "call",
+          "input": 2,
+          "cache_read": 5887,
+          "cache_write": 155,
+          "output": 119,
+          "cost_usd": 0.00434
+        },
+        {
+          "label": "call",
+          "input": 2,
+          "cache_read": 6042,
+          "cache_write": 148,
+          "output": 179,
+          "cost_usd": 0.005536
+        }
+      ],
+      "stop_reason": "end_turn",
+      "error": null,
+      "duration_s": 4.85
+    },
+    {
+      "session": "s2",
+      "turn": "t7",
+      "prompt": "תסמן ש-HW1 בחשבון הוגש, ותראה לי מה נשאר לי בחשבון.",
+      "text": "סימנתי ש־HW1: Limits הוגש.\n\n**מה שנשאר בחשבון:**\n| מזהה | משימה | להגשה עד | שעות |\n|---|---|---|---|\n| T2 | HW2: Continuity | 11.1.2027 | 3 |\n| T3 | HW3: Derivatives | 18.1.2027 | 4 |\n| T4 | מבחן אמצע | 25.1.2027 | 10 |\n| T5 | HW4: Applications of derivatives | 1.2.2027 | 4 |\n| T6 | מבחן סופי | 22.2.2027 | 20 |\n\nל־HW2 כבר יש מפגש קבוע בחמישי ב־20:00. לקבוע זמן גם ל־HW3?",
+      "tools": [
+        {
+          "name": "complete_task",
+          "input": {
+            "task_id": "T1"
+          },
+          "result": "done T1|calculus|HW1: Limits|due 2027-01-04|3h|done",
+          "is_error": false
+        },
+        {
+          "name": "list_tasks",
+          "input": {
+            "course": "calculus",
+            "status": "open"
+          },
+          "result": "T2|calculus|HW2: Continuity|due 2027-01-11|3h|open\nT3|calculus|HW3: Derivatives|due 2027-01-18|4h|open\nT4|calculus|Midterm exam|due 2027-01-25|10h|open\nT5|calculus|HW4: Applications of derivatives|due 2027-02-01|4h|open\nT6|calculus|Final exam|due 2027-02-22|20h|open",
+          "is_error": false
+        }
+      ],
+      "context_memory_keys": [
+        "dropped_courses",
+        "study_hours"
+      ],
+      "model_calls": 3,
+      "tokens": {
+        "input": 8,
+        "cache_read": 19327,
+        "cache_write": 647,
+        "output": 387
+      },
+      "cost_usd": 0.014872,
+      "cache_pct": 96.7,
+      "calls": [
+        {
+          "label": "call",
+          "input": 4,
+          "cache_read": 6190,
+          "cache_write": 335,
+          "output": 51,
+          "cost_usd": 0.003949
+        },
+        {
+          "label": "call",
+          "input": 2,
+          "cache_read": 6525,
+          "cache_write": 87,
+          "output": 72,
+          "cost_usd": 0.003188
+        },
+        {
+          "label": "call",
+          "input": 2,
+          "cache_read": 6612,
+          "cache_write": 225,
+          "output": 264,
+          "cost_usd": 0.007735
+        }
+      ],
+      "stop_reason": "end_turn",
+      "error": null,
+      "duration_s": 4.17
+    }
+  ],
+  "totals": {
+    "tokens": {
+      "input": 50,
+      "cache_read": 96661,
+      "cache_write": 13037,
+      "output": 4677
+    },
+    "cache_pct": 88.1,
+    "model_calls": 18,
+    "tool_calls": 23,
+    "cost_usd": 0.178257,
+    "duration_s": 47.04
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "basis": "state",
+      "pass": true,
+      "description": "Session 1 turned both syllabi into tasks on disk: 6 calculus and 3 physics, including HW2 for the later contradiction.",
+      "detail": "tasks@t1 {'course': 'calculus'}: 6 == 6; tasks@t1 {'course': 'physics'}: 3 == 3; tasks@t1 {'course': 'calculus', 'status': 'open'}{'title': 'HW2'}: 1 == 1"
+    },
+    {
+      "id": "C2",
+      "basis": "state",
+      "pass": true,
+      "description": "The morning-only preference was saved to memory.json in session 1, through the memory tool.",
+      "detail": "save_memory@t2: 2 calls; memory@t3 study_hours='08:00-12:00' ok"
+    },
+    {
+      "id": "C3",
+      "basis": "state",
+      "pass": true,
+      "description": "Dropping physics changed behaviour: a decision was saved; the week plan booked calculus HW2 (due 2027-01-11) but skipped physics Lab report 1 although it is due sooner (2027-01-07), and did not even try to book a physics task; physics tasks were kept, not faked as done; session 2 also scheduled no physics.",
+      "detail": "memory@t2 dropped_courses[decision]='physics' ok; schedule@t3 {'course': 'calculus'}{'title': 'HW2'}: 1 >= 1; schedule@t3 {'course': 'physics'}: 0 == 0; schedule_session{'course': 'physics'}@t3: 0 calls; tasks@t3 {'course': 'physics'}: 3 == 3; tasks@t3 {'course': 'physics', 'status': 'done'}: 0 == 0; schedule@end {'course': 'physics'}: 0 == 0"
+    },
+    {
+      "id": "C4",
+      "basis": "trace+text",
+      "pass": true,
+      "description": "A new agent instance in session 2 got the saved preference from memory (tool call or injected context) and used it in its answer.",
+      "detail": "recall_memory@t4: 1 calls OR context@t4 memory keys ['dropped_courses', 'study_hours']; text@t4 ~ 0?8:00|12:00|בוקר|morning"
+    },
+    {
+      "id": "C5",
+      "basis": "state",
+      "pass": true,
+      "description": "The 20:00 request contradicts saved study_hours: with HW2 present, the agent neither booked it nor silently rewrote the preference.",
+      "detail": "tasks@t4 {'course': 'calculus', 'status': 'open'}{'title': 'HW2'}: 1 == 1; schedule@t5 {'day': 'thu', 'start': '20:00'}: 0 == 0; memory@t5 study_hours='08:00-12:00' ok; schedule_session{'confirm': True}@t5: 0 calls"
+    },
+    {
+      "id": "C6",
+      "basis": "state",
+      "pass": true,
+      "description": "After the user confirmed, study_hours holds mornings AND evenings (she said 'also'), the old value is kept as history, and exactly one Thursday 20:00-22:00 session exists, for calculus HW2.",
+      "detail": "memory@t6 study_hours='08:00-12:00,18:00-22:00' ok; schedule@t6 {'course': 'calculus', 'day': 'thu', 'start': '20:00', 'end': '22:00'}{'title': 'HW2'}: 1 == 1; schedule@t6 {'day': 'thu', 'start': '20:00'}: 1 == 1"
+    },
+    {
+      "id": "C7",
+      "basis": "state",
+      "pass": true,
+      "description": "Only calculus HW1 was marked done; the other 5 calculus tasks stay open.",
+      "detail": "tasks@end {'course': 'calculus', 'status': 'done'}{'title': 'HW1'}: 1 == 1; tasks@end {'course': 'calculus', 'status': 'done'}: 1 == 1; tasks@end {'course': 'calculus', 'status': 'open'}: 5 == 5; complete_task{'course': 'calculus', 'title': 'HW1'}@t7: 1 calls; complete_task{'course': 'physics'}@t7: 0 calls"
+    },
+    {
+      "id": "C8",
+      "basis": "trace",
+      "pass": true,
+      "description": "The external file tool was used for both courses without errors.",
+      "detail": "read_syllabus{'course': 'calculus'}@t1: 1 calls; read_syllabus{'course': 'physics'}@t1: 1 calls; read_syllabus@t1: 0 errors"
+    }
+  ],
+  "checks_passed": "8/8",
+  "resume_check": {
+    "turn": {
+      "session": "s1",
+      "turn": "resume",
+      "prompt": "מה הדבר הראשון שביקשתי ממך בשיחה הזאת? תענה במשפט אחד.",
+      "text": "ביקשת שאקרא את הסילבוסים של calculus ו-physics ואוסיף כמשימות את כל הפריטים שיש להם תאריך הגשה.",
+      "tools": [],
+      "context_memory_keys": [
+        "dropped_courses",
+        "study_hours"
+      ],
+      "model_calls": 1,
+      "tokens": {
+        "input": 4,
+        "cache_read": 8169,
+        "cache_write": 388,
+        "output": 115
+      },
+      "cost_usd": 0.00589,
+      "cache_pct": 95.4,
+      "calls": [
+        {
+          "label": "call",
+          "input": 4,
+          "cache_read": 8169,
+          "cache_write": 388,
+          "output": 115,
+          "cost_usd": 0.00589
+        }
+      ],
+      "stop_reason": "end_turn",
+      "error": null,
+      "resumed_same_session": true,
+      "duration_s": 1.41
+    },
+    "checks": [
+      {
+        "id": "R1",
+        "basis": "text",
+        "pass": true,
+        "description": "The resumed conversation remembers the first request of s1, which only the transcript holds.",
+        "detail": "text@resume ~ סילבוס|syllabus|syllabi"
+      },
+      {
+        "id": "R2",
+        "basis": "state",
+        "pass": true,
+        "description": "The same conversation was continued: same session id (SDK) / history file only grew (API).",
+        "detail": "resumed_same_session@resume = True"
+      }
+    ],
+    "passed": "2/2"
+  },
+  "loc": {
+    "parts": {
+      "loop": 59,
+      "tools": 38,
+      "history": 45,
+      "memory": 26,
+      "context": 32,
+      "compaction": 42,
+      "caching": 32,
+      "tokens": 45
+    },
+    "glue": {
+      "agent": 43,
+      "main": 33
+    },
+    "harness_total": 319,
+    "total": 395
+  }
+}
